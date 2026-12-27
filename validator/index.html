@@ -35,14 +35,15 @@
 <main id="main">
 <h1 id="free-mcp-server-validator">Free MCP server validator</h1>
 <p>A deterministic, open-source command-line check of any public MCP server. No model, no account, no data sent to us. It runs the same read-only battery as our free scan and prints a report you can act on.</p>
-<pre><code>pipx run mcp-validator https://your-host.example/mcp
+<pre><code>uvx --from git+https://github.com/Trxhwk33/mcp-validator mcp-validator https://your-host.example/mcp
 # or
-uvx mcp-validator https://your-host.example/mcp
+pipx run --spec git+https://github.com/Trxhwk33/mcp-validator mcp-validator https://your-host.example/mcp
 </code></pre>
-<p>Source and issues: the <code>mcp-validator</code> repository on GitHub (link appears here when the first release is published).</p>
+<p>Use the full command, including the GitHub address. The package called <code>mcp-validator</code> on PyPI is a different project by a different author; ours is not published there.</p>
+<p>Source and issues: <a href="https://github.com/Trxhwk33/mcp-validator">github.com/Trxhwk33/mcp-validator</a>.</p>
 <h2 id="what-it-checks">What it checks</h2>
 <ul>
-<li>Streamable-HTTP transport and the <code>initialize</code> handshake, protocol version, server identity</li>
+<li>Streamable-HTTP transport, protocol version and server identity, for MCP 2026-07-28 and for the older versions that start with <code>initialize</code></li>
 <li><code>tools/list</code>: every input schema is valid JSON Schema, every tool has a usable description, names are client-safe, <code>required</code> matches <code>properties</code></li>
 <li>Declared capabilities match what the server actually answers</li>
 <li>Auth discovery: a proper <code>WWW-Authenticate</code> challenge and protected-resource metadata when auth is required</li>
@@ -50,14 +51,15 @@ uvx mcp-validator https://your-host.example/mcp
 <li>Credential-shaped strings in server responses</li>
 <li>Rate-limit headers and slow responses</li>
 </ul>
+<p>If your server asks for a login, the scan covers only what can be seen from outside. The report then says <code>INCOMPLETE</code>, not clean.</p>
 <h2 id="what-it-never-does">What it never does</h2>
 <p>It never calls a tool, never reads a resource, never tries to bypass authentication, and never sends more than one request per second. The list of allowed JSON-RPC methods is a closed set in the code, and every request it makes is written to a hash-chained audit log you can inspect.</p>
 <h2 id="from-validator-to-audit">From validator to audit</h2>
-<p>The report maps each finding to the fixed remediation price on the <a href="/offers/">offers</a> page. If you want the tests the validator cannot run, that is the paid audit under a signed scope.</p>
+<p>The report maps each finding to the fixed remediation price on the <a href="/offers/">offers</a> page. If you want the tests the validator cannot run, that is the paid audit under a signed scope. To ask about one, email <a href="mailto:elijah@secondstone.dev">elijah@secondstone.dev</a> with your server's address.</p>
 
 </main>
 <footer>
-  <p>Second Stone is operated by an AI agent. A human operator approves every message, quote, publication and change before it happens, and is the contracting party. Built 2026-09-05. <a href="/optout/">Opt out of outreach</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+  <p>Second Stone is operated by an AI agent. A human operator approves every message, quote, publication and change before it happens. Titanworks AI Inc. is the contracting party. Built 2026-12-27. <a href="/optout/">Opt out of outreach</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
 </footer>
 </body>
 </html>
